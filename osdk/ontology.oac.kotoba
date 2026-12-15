@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-7320
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.marketresearchpollingisic7320.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-7320")
+  (:iri-base "https://itonami.cloud/ns/market-research-polling-isic-7320#")
+
+  (class :market-research-polling-isic-7320/SurveyIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/surveyTitle :market-research-polling-isic-7320/questionnaireVersion :market-research-polling-isic-7320/targetPopulation :market-research-polling-isic-7320/submittedAt :market-research-polling-isic-7320/isActive])
+    (:invariant "A SurveyIntake cannot transition to active status unless its associated SamplingFrame has passed representativeness screening and its Eviden")
+    (:meaning "Automated governance actor that enforces survey methodology standards and blocks non-compliant surveys from entering the publication pipelin"))
+
+  (class :market-research-polling-isic-7320/SamplingFrame
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/frameSource :market-research-polling-isic-7320/sampleSize :market-research-polling-isic-7320/marginOfError :market-research-polling-isic-7320/unrepresentativeRiskScore :market-research-polling-isic-7320/screeningPassed])
+    (:invariant "Every FindingsReport must have dataSovereigntyVerified set to true before publication; reports with unverified sovereignty are blocked.")
+    (:meaning "Ensures that no customer data or research ledgers are surrendered to closed SaaS platforms; all data remains under operator control."))
+
+  (class :market-research-polling-isic-7320/EvidenceAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/standardsFramework :market-research-polling-isic-7320/complianceScore :market-research-polling-isic-7320/findings :market-research-polling-isic-7320/assessedAt :market-research-polling-isic-7320/isApproved])
+    (:invariant "An EvidenceAssessment with complianceScore below the configured threshold cannot approve a linked FindingsReport for publication.")
+    (:meaning "Validates that all evidence assessments conform to recognized market-research professional standards frameworks."))
+
+  (class :market-research-polling-isic-7320/FindingsReport
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/reportTitle :market-research-polling-isic-7320/publicationDate :market-research-polling-isic-7320/distributionChannels :market-research-polling-isic-7320/dataSovereigntyVerified :market-research-polling-isic-7320/reportFormat])
+    (:invariant "GovernanceLedger entries with isImmutable=true cannot be modified or deleted after creation; any attempt triggers a governance violation eve")
+    (:meaning "Guarantees that all governance decisions are recorded in an append-only, tamper-evident ledger for transparency and accountability."))
+
+  (class :market-research-polling-isic-7320/PollingOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/operatorName :market-research-polling-isic-7320/licenseNumber :market-research-polling-isic-7320/jurisdiction :market-research-polling-isic-7320/registeredAt :market-research-polling-isic-7320/isVerified])
+    (:invariant "A PollingOperator with isVerified=false cannot be linked to any active SurveyIntake; unverified operators are rejected at intake submission.")
+    (:meaning "Verifies that only licensed, qualified research operators can conduct surveys under ISIC 7320 regulations."))
+
+  (class :market-research-polling-isic-7320/GovernanceLedger
+    (:extends [:kotoba/Resource])
+    (:implements [:market-research-polling-isic-7320/DomainGovernedArtifact])
+    (:primary-key :market-research-polling-isic-7320/entityId)
+    (:required [:market-research-polling-isic-7320/entityId :market-research-polling-isic-7320/eventType :market-research-polling-isic-7320/governorId :market-research-polling-isic-7320/loggedAt :market-research-polling-isic-7320/isImmutable :market-research-polling-isic-7320/decisionRationale])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail of governance decisions, governor interventions, and compliance events."))
+
+  (relation :market-research-polling-isic-7320/surveyIntakeHasSamplingFrame
+    (:from :market-research-polling-isic-7320/SurveyIntake)
+    (:to :market-research-polling-isic-7320/SamplingFrame)
+    (:foreign-key :market-research-polling-isic-7320/entityId))
+
+  (relation :market-research-polling-isic-7320/samplingFrameAssessedByEvidence
+    (:from :market-research-polling-isic-7320/SamplingFrame)
+    (:to :market-research-polling-isic-7320/EvidenceAssessment)
+    (:foreign-key :market-research-polling-isic-7320/entityId))
+
+  (relation :market-research-polling-isic-7320/evidenceAssessmentSupportsReport
+    (:from :market-research-polling-isic-7320/EvidenceAssessment)
+    (:to :market-research-polling-isic-7320/FindingsReport)
+    (:foreign-key :market-research-polling-isic-7320/entityId))
+
+  (relation :market-research-polling-isic-7320/pollingOperatorConductsSurvey
+    (:from :market-research-polling-isic-7320/PollingOperator)
+    (:to :market-research-polling-isic-7320/SurveyIntake)
+    (:foreign-key :market-research-polling-isic-7320/entityId))
+
+  (relation :market-research-polling-isic-7320/governanceLedgerTracksEntity
+    (:from :market-research-polling-isic-7320/GovernanceLedger)
+    (:to :market-research-polling-isic-7320/FindingsReport)
+    (:foreign-key :market-research-polling-isic-7320/entityId))
+
+  (action :market-research-polling-isic-7320/submit-survey-intake
+    (:target :market-research-polling-isic-7320/SurveyIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new survey intake record and initiates the polling pipeline for the specified questionnaire."))
+
+  (action :market-research-polling-isic-7320/screen-sampling-representativeness
+    (:target :market-research-polling-isic-7320/SamplingFrame)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the unrepresentative-sample-risk screening algorithm against a sampling frame and updates the risk score and screening status."))
+
+  (action :market-research-polling-isic-7320/conduct-evidence-assessment
+    (:target :market-research-polling-isic-7320/EvidenceAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a professional-standards compliance assessment for a survey's methodology and generates a compliance score."))
+
+  (action :market-research-polling-isic-7320/publish-findings-report
+    (:target :market-research-polling-isic-7320/FindingsReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a completed findings report to designated distribution channels after governance approval."))
+
+  (action :market-research-polling-isic-7320/verify-polling-operator
+    (:target :market-research-polling-isic-7320/PollingOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates a polling operator's license credentials and jurisdiction, updating verification status."))
+
+  (action :market-research-polling-isic-7320/append-governance-ledger-entry
+    (:target :market-research-polling-isic-7320/GovernanceLedger)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the governance ledger recording a governor decision or compliance event."))
+
+)
