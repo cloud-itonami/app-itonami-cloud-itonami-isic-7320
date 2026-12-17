@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SamplingFrame } from './SamplingFrame.js';
-import type { PollingOperator } from './PollingOperator.js';
+import type { Isic7320ConceptNode } from './Isic7320ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SurveyIntake {
+export namespace Isic7320CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'questionnaireVersion'
-    | 'submittedAt'
-    | 'surveyTitle'
-    | 'targetPopulation'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly pollingOperator: $SingleLinkAccessor<PollingOperator>;
-    readonly samplingFrames: SamplingFrame.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic7320ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,15 +58,15 @@ export namespace SurveyIntake {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +82,33 @@ export namespace SurveyIntake {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'MappingRelation'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuestionnaireVersion'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly questionnaireVersion: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SurveyTitle'
+     *   display name: 'TargetConceptCode'
      */
-    readonly surveyTitle: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetPopulation'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly targetPopulation: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -112,35 +124,35 @@ export namespace SurveyIntake {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SurveyIntake, SurveyIntake.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic7320CrosswalkEdge, Isic7320CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyIntake.Props = keyof SurveyIntake.Props,
-  > = $Osdk.Instance<SurveyIntake, OPTIONS, K>;
+    K extends keyof Isic7320CrosswalkEdge.Props = keyof Isic7320CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic7320CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SurveyIntake.Props = keyof SurveyIntake.Props,
+    K extends keyof Isic7320CrosswalkEdge.Props = keyof Isic7320CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SurveyIntake extends $ObjectTypeDefinition {
+export interface Isic7320CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SurveyIntake';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic7320CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SurveyIntake.ObjectSet;
-    props: SurveyIntake.Props;
-    linksType: SurveyIntake.Links;
-    strictProps: SurveyIntake.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SurveyIntake';
-    description: 'A submitted survey request or questionnaire definition entering the polling pipeline.';
-    displayName: 'Survey Intake';
+    objectSet: Isic7320CrosswalkEdge.ObjectSet;
+    props: Isic7320CrosswalkEdge.Props;
+    linksType: Isic7320CrosswalkEdge.Links;
+    strictProps: Isic7320CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic7320CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-7320 concepts to external registries.';
+    displayName: 'ISIC-7320 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,30 @@ export interface SurveyIntake extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      pollingOperator: $ObjectMetadata.Link<PollingOperator, false>;
-      samplingFrames: $ObjectMetadata.Link<SamplingFrame, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic7320ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -170,15 +193,15 @@ export interface SurveyIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +217,33 @@ export interface SurveyIntake extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'MappingRelation'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuestionnaireVersion'
+       *   display name: 'OntologyVerificationState'
        */
-      questionnaireVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SurveyTitle'
+       *   display name: 'TargetConceptCode'
        */
-      surveyTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetPopulation'
+       *   display name: 'TargetSchemeCode'
        */
-      targetPopulation: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -234,21 +257,21 @@ export interface SurveyIntake extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SurveyIntake';
+    rid: 'ri.Isic7320CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SurveyIntake = {
+export const Isic7320CrosswalkEdge = {
   type: 'object',
-  apiName: 'SurveyIntake',
+  apiName: 'Isic7320CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SurveyIntake',
+    rid: 'ri.Isic7320CrosswalkEdge',
   },
-} satisfies SurveyIntake & { internalDoNotUseMetadata: { rid: string } } as SurveyIntake;
+} satisfies Isic7320CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic7320CrosswalkEdge;
