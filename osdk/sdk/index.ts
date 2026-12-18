@@ -1,23 +1,16 @@
-export {
-  appendGovernanceLedgerEntry,
-  conductEvidenceAssessment,
-  publishFindingsReport,
-  screenSamplingRepresentativeness,
-  submitSurveyIntake,
-  verifyPollingOperator,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EvidenceAssessment,
-  FindingsReport,
-  GovernanceLedger,
-  PollingOperator,
-  SamplingFrame,
-  SurveyIntake,
+  RepositoryAnchor,
+  Isic7320ConceptNode,
+  Isic7320CrosswalkEdge,
+  Isic7320Receipt,
+  Isic7320SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
